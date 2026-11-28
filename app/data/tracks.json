@@ -1,0 +1,344 @@
+[
+  {
+    "id": "track-001",
+    "title": "Onboarding Geral - Obrigatório para Todos",
+    "description": "Trilha fundamental que todo colaborador deve completar nos primeiros 30 dias. Abrange cultura, políticas, segurança e ferramentas base.",
+    "target_audience": "Todos",
+    "estimated_total_minutes": 240,
+    "modules": [
+      {
+        "id": "mod-001",
+        "title": "Bem-vindo à Empresa: Cultura e Valores",
+        "content_markdown": "# Bem-vindo à [Empresa]! 🎉\n\n## Nossa Missão\n> \"Transformar X através de Y, gerando valor para Z.\"\n\n## Valores Fundamentais\n\n1. **Cliente no Centro** — Toda decisão começa com o impacto no cliente.\n2. **Excelência Técnica** — Entregamos qualidade, não apenas velocidade.\n3. **Transparência Radical** — Compartilhamos contexto, métricas e aprendizados.\n4. **Colaboração Vence** — Times multifuncionais > heróis individuais.\n5. **Aprendizado Contínuo** — Erro é dado; repetir erro é falha de processo.\n\n## Como Trabalhamos\n- **Squads autônomas** com *mission* clara e *ownership* ponta-a-ponta.\n- **Deploy contínuo** — *main* sempre deployável; *feature flags* para risco controlado.\n- **Feedback loop semanal** — 1:1s, retrospectivas, *pulse surveys*.\n\n---\n> **Dica:** Leia o *Culture Deck* completo no [Wiki](https://wiki.empresa.com/culture).",
+        "estimated_minutes": 45,
+        "verification_questions": [
+          {
+            "id": "vq-001",
+            "question": "Qual valor enfatiza que times multifuncionais superam heróis individuais?",
+            "options": ["Cliente no Centro", "Excelência Técnica", "Colaboração Vence", "Aprendizado Contínuo"],
+            "correct_answer": 2
+          },
+          {
+            "id": "vq-002",
+            "question": "O que significa \"main sempre deployável\"?",
+            "options": [
+              "Só faz deploy na sexta-feira",
+              "Qualquer commit na main passa por CI e vai para produção automaticamente",
+              "A branch main passa por CI/CD e está sempre pronta para ir a produção",
+              "Deploys só acontecem com aprovação do CTO"
+            ],
+            "correct_answer": 2
+          }
+        ]
+      },
+      {
+        "id": "mod-002",
+        "title": "Segurança da Informação e LGPD",
+        "content_markdown": "# Segurança da Informação 🔒\n\n## Classificação de Dados\n| Nível | Descrição | Exemplos |\n|-------|-----------|----------|\n| **Público** | Pode ser compartilhado externamente | Site, blog, documentação aberta |\n| **Interno** | Acesso restrito a colaboradores | Roadmap interno, métricas de uso |\n| **Confidencial** | Need-to-know, criptografia obrigatória | Dados de clientes, segredos, chaves |\n| **Restrito** | Acesso controlado, auditoria total | Dados sensíveis LGPD, salários |\n\n## Boas Práticas Obrigatórias\n- ✅ **Senhas:** Use gerenciador corporativo (1Password/Bitwarden); nunca reutilize.\n- ✅ **2FA:** Obrigatório em **todos** os acessos (e-mail, GitHub, VPN, AWS, etc.).\n- ✅ **Phishing:** Reporte e-mails suspeitos para `security@empresa.com` — *não clique*.\n- ✅ **Dispositivos:** Só use equipamento corporativo gerenciado (MDM) para acessar dados *Confidencial/Restrito*.\n- ✅ **Clean Desk:** Trave a tela (`Win+L` / `Cmd+Ctrl+Q`) ao sair; nada de post-its com senhas.\n\n## LGPD — Seus Deveres\n1. **Minimização:** Colete só o necessário.\n2. **Finalidade:** Use dados só para o fim informado ao titular.\n3. **Retenção:** Exclua/anonimize após o prazo legal/contratual.\n4. **Vazamento:** Notifique *Security* em **< 1 hora** se suspeitar de incidente.\n\n---\n> **Canal de denúncia anônima:** `https://ouvidoria.empresa.com` ou 0800-XXX-XXXX.",
+        "estimated_minutes": 60,
+        "verification_questions": [
+          {
+            "id": "vq-003",
+            "question": "Qual nível de classificação exige criptografia obrigatória e acesso *need-to-know*?",
+            "options": ["Público", "Interno", "Confidencial", "Restrito"],
+            "correct_answer": 2
+          },
+          {
+            "id": "vq-004",
+            "question": "Em caso de suspeita de vazamento de dados, qual o prazo para notificar a equipe de Security?",
+            "options": ["24 horas", "1 hora", "1 semana", "Não há prazo definido"],
+            "correct_answer": 1
+          }
+        ]
+      },
+      {
+        "id": "mod-003",
+        "title": "Ferramentas Base: Git, CI/CD, Observabilidade",
+        "content_markdown": "# Ferramentas Base ⚙️\n\n## Git & GitHub/GitLab\n- **Branching:** `main` (protegida) ← `feature/*` ← `fix/*` ← `chore/*`.\n- **Commits:** *Conventional Commits* (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`).\n- **PR Template:** Contexto → Mudanças → Testes → Screenshots → Checklist.\n- **Code Review:** Mínimo 1 aprovação; *required checks* verdes; *conversation resolved*.\n\n## CI/CD Pipeline\n```yaml\nstages:\n  - lint    # ruff, eslint, hadolint\n  - test    # unit + integration (coverage ≥ 80%)\n  - build   # docker build + push to registry\n  - scan    # trivy, dependabot, semgrep\n  - deploy-staging  # auto on merge to main\n  - deploy-prod     # manual approval + feature flag\n```\n\n## Observabilidade (Grafana/Datadog)\n- **RED Metrics:** Rate, Errors, Duration — por serviço/endpoint.\n- **USE Metrics:** Utilization, Saturation, Errors — por recurso (CPU, RAM, Disk, Net).\n- **Logs:** Estruturados (JSON), níveis *debug/info/warn/error*, *correlation-id* propagado.\n- **Traces:** OpenTelemetry auto-instrumentado; *sampling* 10% + 100% errors.\n- **Alertas:** *Paging* só para *symptoms* (latência p99 > 500ms, error rate > 1%); *tickets* para *causes*.\n\n---\n> **Hands-on:** Complete o *lab* \"Primeiro Deploy\" no [Learning Hub](https://learning.empresa.com/lab/first-deploy).",
+        "estimated_minutes": 75,
+        "verification_questions": [
+          {
+            "id": "vq-005",
+            "question": "Qual convenção de commits é adotada?",
+            "options": ["GitFlow", "Conventional Commits", "Semantic Commits", "Livre"],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-006",
+            "question": "O que são métricas RED?",
+            "options": [
+              "Rate, Errors, Duration",
+              "Request, Error, Delay",
+              "Response, Event, Data",
+              "Read, Execute, Delete"
+            ],
+            "correct_answer": 0
+          }
+        ]
+      },
+      {
+        "id": "mod-004",
+        "title": "Processos Ágeis: Sprint, Planning, Retro",
+        "content_markdown": "# Processos Ágeis 📋\n\n## Estrutura da Sprint (2 semanas)\n| Evento | Quando | Duração | Participantes |\n|--------|--------|---------|---------------|\n| **Planning** | Segunda, dia 1 | 2h | Squad completo + PO |\n| **Daily** | Dias úteis | 15 min | Squad |\n| **Refinement** | Terça/Quinta | 1h | Devs + PO + Design |\n| **Review** | Sexta, fim da sprint | 1h | Squad + Stakeholders |\n| **Retrospectiva** | Sexta, fim da sprint | 1h | Squad (facilitador rotativo) |\n\n## Planning — O que entra na Sprint\n1. **Ready:** Histórias com *Definition of Ready* (critérios claros, estimadas, dependências resolvidas).\n2. **Capacidade:** *Velocity* média - *buffer* (férias, oncall, dívida técnica 20%).\n3. **Compromisso:** Squad *puxa* trabalho; não é *empurrado* pelo PO.\n\n## Definition of Done (DoD)\n- [ ] Código em `main` com CI verde\n- [ ] Testes unitários + integração passando (coverage ≥ 80%)\n- [ ] Documentação atualizada (README, ADR, changelog)\n- [ ] Deploy em *staging* validado por QA/PO\n- [ ] *Feature flag* criada (se aplicável)\n- [ ] Zero vulnerabilidades *critical/high* no *scan*\n\n## Retrospectiva — Formato *Start/Stop/Continue*\n- **Start:** O que devemos começar a fazer?\n- **Stop:** O que não está funcionando?\n- **Continue:** O que está bom e deve permanecer?\n- **Action Items:** Máx. 3 itens acionáveis com *owner* e *due date*.\n\n---\n> **Ferramenta:** Usamos **Linear** para issues/sprints; **Miro** para retro remota.",
+        "estimated_minutes": 60,
+        "verification_questions": [
+          {
+            "id": "vq-007",
+            "question": "Qual a duração padrão da sprint?",
+            "options": ["1 semana", "2 semanas", "3 semanas", "1 mês"],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-008",
+            "question": "Quantos action items no máximo devem sair de uma retrospectiva?",
+            "options": ["1", "3", "5", "Sem limite"],
+            "correct_answer": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "track-002",
+    "title": "Trilha Técnica - Desenvolvimento Backend",
+    "description": "Aprofundamento em arquitetura, padrões, banco de dados, mensageria, testes e performance para engenheiros backend.",
+    "target_audience": "Desenvolvedores Backend",
+    "estimated_total_minutes": 480,
+    "modules": [
+      {
+        "id": "mod-005",
+        "title": "Arquitetura de Referência: Clean Architecture + DDD",
+        "content_markdown": "# Arquitetura Backend 🏗️\n\n## Princípios Norteadores\n- **Independência de Frameworks:** Regras de negócio não conhecem FastAPI, SQLAlchemy, etc.\n- **Testabilidade:** Casos de uso puros → fáceis de testar unitariamente.\n- **Inversão de Dependência:** Camadas internas definem *interfaces*; externas implementam.\n\n## Estrutura de Pastas\n```\nsrc/\n├── domain/           # Entities, Value Objects, Domain Events, Repository Interfaces\n├── application/      # Use Cases (Commands/Queries), DTOs, Port Interfaces\n├── infrastructure/   # Implementações: SQLAlchemy Repos, HTTP Clients, Event Bus\n├── presentation/     # FastAPI Routers, Schemas (Pydantic), Middleware\n└── config/           # Settings, DI Container, Migrations\n```\n\n## Fluxo de Requisição\n```\nHTTP Request\n    ↓\nRouter (presentation) → Valida schema Pydantic\n    ↓\nUse Case (application) → Orquestra regras de negócio\n    ↓\nDomain Service / Entity (domain) → Lógica pura\n    ↓\nRepository (infrastructure) → Persiste / Consulta DB\n    ↓\nResponse DTO → Serializa → HTTP Response\n```\n\n## Domain-Driven Design Aplicado\n- **Aggregates:** `Order`, `User`, `Subscription` — consistência transacional.\n- **Value Objects:** `Email`, `Money`, `CPF`, `Address` — imutáveis, igualdade por valor.\n- **Domain Events:** `UserRegistered`, `OrderPlaced` — publicados via *event bus* para side-effects.\n- **Repositories:** Interface no *domain*, implementação no *infrastructure* (SQLAlchemy, Redis, etc.).\n\n---\n> **Referência:** [ADR-001 Architecture Decision](https://wiki.empresa.com/adr/001).",
+        "estimated_minutes": 90,
+        "verification_questions": [
+          {
+            "id": "vq-009",
+            "question": "Onde ficam as interfaces dos Repositories no Clean Architecture?",
+            "options": ["infrastructure/", "presentation/", "domain/", "application/"],
+            "correct_answer": 2
+          },
+          {
+            "id": "vq-010",
+            "question": "Qual camada contém os Use Cases (Commands/Queries)?",
+            "options": ["domain/", "application/", "infrastructure/", "presentation/"],
+            "correct_answer": 1
+          }
+        ]
+      },
+      {
+        "id": "mod-006",
+        "title": "Banco de Dados: PostgreSQL, Migrações, Performance",
+        "content_markdown": "# PostgreSQL & Performance 🐘\n\n## Padrões Obrigatórios\n- **Migrações:** **Alembic** — *sempre* versionadas, *nunca* editar migration aplicada.\n- **Naming:** `snake_case` tabelas/colunas; PK = `id` (UUIDv7); FK = `{table}_id`.\n- **Índices:** Crie *após* analisar `EXPLAIN ANALYZE`; *partial indexes* para filtros comuns.\n- **Soft Delete:** Coluna `deleted_at` + *partial unique index* onde `deleted_at IS NULL`.\n\n## Connection Pool (SQLAlchemy + asyncpg)\n```python\nengine = create_async_engine(\n    settings.DATABASE_URL,\n    pool_size=20,\n    max_overflow=10,\n    pool_pre_ping=True,\n    pool_recycle=3600,\n)\n```\n\n## Query Performance Checklist\n- [ ] `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` antes de merge.\n- [ ] Evite `SELECT *` — liste colunas.\n- [ ] Pagination: *keyset pagination* (`WHERE id > $last_id ORDER BY id LIMIT 50`) > `OFFSET`.\n- [ ] *N+1:* Use `selectinload` / `joinedload` no SQLAlchemy.\n- [ ] *Read Replica* para queries analíticas / relatórios.\n\n## Migração Segura (Zero-Downtime)\n1. **Expand:** Adicione coluna/tabela/índice *nullable* ou com *default*.\n2. **Migrate:** Backfill em *batches* (script separado, idempotente).\n3. **Contract:** Torne `NOT NULL`, adicione constraint, remova coluna antiga.\n\n---\n> **Ferramenta:** `pg_stat_statements` + `pgBadger` para análise de queries lentas.",
+        "estimated_minutes": 120,
+        "verification_questions": [
+          {
+            "id": "vq-011",
+            "question": "Qual estratégia de paginação é recomendada para performance em grandes datasets?",
+            "options": ["OFFSET/LIMIT", "Keyset pagination (cursor-based)", "Page number + size", "Todas são iguais"],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-012",
+            "question": "Na migração zero-downtime, qual a ordem correta das fases?",
+            "options": [
+              "Contract → Expand → Migrate",
+              "Expand → Migrate → Contract",
+              "Migrate → Expand → Contract",
+              "Expand → Contract → Migrate"
+            ],
+            "correct_answer": 1
+          }
+        ]
+      },
+      {
+        "id": "mod-007",
+        "title": "Mensageria: Kafka / RabbitMQ, Event-Driven",
+        "content_markdown": "# Mensageria Assíncrona 📨\n\n## Quando Usar\n- **Kafka:** Event streaming, *event sourcing*, alta vazão, replay, múltiplos consumidores.\n- **RabbitMQ:** Command/Task queue, RPC, *dead letter*, roteamento complexo, baixa latência.\n\n## Padrões de Produção\n- **Outbox Pattern:** Garante *atomicidade* DB + Publish (evita *dual write*).\n- **Idempotência:** Consumer deve ser idempotente (`message_id` + *dedup* table/Redis).\n- **Schema Registry:** **Avro/Protobuf** no Kafka — *backward compatibility* obrigatória.\n- **DLQ:** *Dead Letter Queue* para mensagens que falham após *retries* exponenciais.\n\n## Convenção de Tópicos/Exchanges\n```\n# Kafka\ndomain.entity.action.v1\n# Ex: orders.order.created.v1, payments.payment.processed.v1\n\n# RabbitMQ (topic exchange)\ndomain.entity.action\n# Ex: orders.created, payments.processed\n```\n\n## Consumer Checklist\n- [ ] `auto.offset.reset=earliest` só para *replay* controlado.\n- [ ] *Max poll interval* ajustado ao tempo de processamento.\n- [ ] *Health check* reporta *lag* (consumer group lag > threshold = alerta).\n- [ ] *Graceful shutdown:* commit offset → finish processing → close.\n\n---\n> **Lab:** Implemente *OrderCreated* producer + consumer com *outbox pattern* no [sandbox](https://kafka-sandbox.empresa.com).",
+        "estimated_minutes": 120,
+        "verification_questions": [
+          {
+            "id": "vq-013",
+            "question": "Qual padrão garante atomicidade entre persistência no banco e publicação de evento?",
+            "options": ["Saga Pattern", "Outbox Pattern", "CQRS", "Event Sourcing"],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-014",
+            "question": "O que é Schema Registry no Kafka?",
+            "options": [
+              "Banco de dados de schemas SQL",
+              "Serviço que valida e versiona schemas Avro/Protobuf com compatibilidade",
+              "Interface gráfica para criar tópicos",
+              "Ferramenta de monitoramento de lag"
+            ],
+            "correct_answer": 1
+          }
+        ]
+      },
+      {
+        "id": "mod-008",
+        "title": "Testes: Unit, Integration, Contract, E2E",
+        "content_markdown": "# Estratégia de Testes 🧪\n\n## Pirâmide de Testes (Adaptada)\n```\n        E2E (poucos, críticos)     ← Playwright / Cypress\n      Contract (Consumer-Driven)   ← Pact\n    Integration (muitos, rápidos)  ← Testcontainers + pytest\n  Unit (muitíssimos, instantâneos) ← pytest + fakes/mocks\n```\n\n## Testes Unitários\n- **Foco:** Lógica de domínio pura (entities, value objects, domain services, use cases).\n- **Isolamento:** *Fakes* para repositórios (em memória); *mocks* só para *external ports* (HTTP, email).\n- **Cobertura:** Meta ≥ 90% no *domain/application*.\n- **Nomenclatura:** `test_<method>_<scenario>_<expected>`\n  ```python\ndef test_create_user_duplicate_email_raises_error():\n    ...\n```\n\n## Testes de Integração\n- **Testcontainers:** PostgreSQL, Kafka, Redis, LocalStack (AWS) reais em containers.\n- **Escopo:** Repository adapters, database migrations, external API clients.\n- **Fixtures:** `session`-scoped containers; `function`-scoped transaction rollback.\n\n## Testes de Contrato (Consumer-Driven Contracts)\n- **Pact:** Consumer define *expectations* → Provider verifica no CI.\n- **Broker:** Pactflow / Pact Broker self-hosted para compartilhar contratos.\n- **Gate:** *Can't deploy* se contrato quebrado.\n\n## Testes E2E\n- **Cenários:** *Happy paths* críticos (onboarding, checkout, signup).\n- **Ambiente:** *Staging* dedicado por PR (preview env) ou *shared staging* com *data isolation*.\n- **Flakiness:** *Retry* automático (max 2); *quarantine* testes flaky → fix ou delete.\n\n---\n> **CI:** `pytest -x -q --cov=src --cov-fail-under=80` (unit+integration) → `pact-verifier` → `playwright`.",
+        "estimated_minutes": 90,
+        "verification_questions": [
+          {
+            "id": "vq-015",
+            "question": "Qual ferramenta é usada para Consumer-Driven Contract Testing?",
+            "options": ["Postman", "Pact", "Swagger", "Insomnia"],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-016",
+            "question": "Testcontainers serve para quê nos testes de integração?",
+            "options": [
+              "Mockar banco de dados em memória",
+              "Subir containers reais (PostgreSQL, Kafka, etc.) durante o teste",
+              "Gerar dados de teste fake",
+              "Medir coverage de código"
+            ],
+            "correct_answer": 1
+          }
+        ]
+      },
+      {
+        "id": "mod-009",
+        "title": "Observabilidade Avançada: OpenTelemetry, SLOs, Incident Response",
+        "content_markdown": "# Observabilidade Avançada 📊\n\n## Three Pillars + Continuous Profiling\n| Pilar | Ferramenta | O que captura |\n|-------|------------|---------------|\n| **Metrics** | Prometheus + Grafana | RED/USE, business KPIs, histograms |\n| **Logs** | Loki / Elastic / Datadog | Structured JSON, correlation-id, severity |\n| **Traces** | Tempo / Jaeger / Datadog | Distributed spans, latency breakdown |\n| **Profiles** | PySpy / Pyroscope / Datadog | CPU, memory, lock contention, GC |\n\n## OpenTelemetry Instrumentation (Python)\n```python\n# instrumentação automática\nfrom opentelemetry.instrumentation.fastapi import FastAPIInstrumentor\nfrom opentelemetry.instrumentation.sqlalchemy import SQLAlchemyInstrumentor\nfrom opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor\n\nFastAPIInstrumentor.instrument_app(app)\nSQLAlchemyInstrumentor().instrument(engine=engine)\nHTTPXClientInstrumentor().instrument()\n\n# spans customizados\nfrom opentelemetry import trace\ntracer = trace.get_tracer(__name__)\n\nwith tracer.start_as_current_span(\"calculate_pricing\", attributes={\n    \"user.id\": user_id,\n    \"items.count\": len(items),\n}) as span:\n    result = pricing_engine.calculate(items)\n    span.set_attribute(\"pricing.total\", result.total)\n```\n\n## SLOs / SLIs / Error Budgets\n| Serviço | SLI | SLO (mensal) | Error Budget |\n|---------|-----|--------------|--------------|\n| API Gateway | Latência p99 < 200ms | 99.9% | 43 min downtime/mês |\n| Checkout | Taxa de sucesso > 99.5% | 99.5% | 3.6h errors/mês |\n| Search | Latência p95 < 500ms | 99% | 7.2h/mês |\n\n**Alerta:** *Burn rate* > 2x por 15min → page; > 1x por 1h → ticket.\n\n## Incident Response Runbook\n1. **Detect:** Alerta PagerDuty / Grafana OnCall.\n2. **Triage:** *Severity* (SEV-1 a SEV-3), *Incident Commander* nomeado.\n3. **Mitigate:** Rollback / feature flag off / scale / circuit breaker.\n4. **Resolve:** Root cause fix + deploy.\n5. **Learn:** **Post-mortem** *blameless* em 48h — timeline, action items, owner, due date.\n\n---\n> **Dashboards:** [Grafana Onboarding](https://grafana.empresa.com/d/onboarding) — importe no seu workspace.",
+        "estimated_minutes": 60,
+        "verification_questions": [
+          {
+            "id": "vq-017",
+            "question": "O que significa *burn rate* 2x no contexto de SLOs?",
+            "options": [
+              "Consumindo error budget 2x mais rápido que o orçado",
+              "CPU a 200%",
+              "Deploy frequency dobrada",
+              "Latência dobrada"
+            ],
+            "correct_answer": 0
+          },
+          {
+            "id": "vq-018",
+            "question": "Qual a ordem correta no Incident Response?",
+            "options": [
+              "Detect → Triage → Mitigate → Resolve → Learn",
+              "Triage → Detect → Mitigate → Learn → Resolve",
+              "Mitigate → Detect → Triage → Resolve → Learn",
+              "Learn → Detect → Triage → Mitigate → Resolve"
+            ],
+            "correct_answer": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "track-003",
+    "title": "Trilha Liderança Técnica - Tech Lead / Staff Engineer",
+    "description": "Desenvolvimento de habilidades de liderança técnica, mentoria, arquitetura estratégica, gestão de dívida técnica e influência organizacional.",
+    "target_audience": "Tech Leads, Staff/Principal Engineers",
+    "estimated_total_minutes": 360,
+    "modules": [
+      {
+        "id": "mod-010",
+        "title": "Papel do Tech Lead: Expectativas e Armadilhas",
+        "content_markdown": "# Tech Lead — O Que Ninguém Te Conta 🎯\n\n## Responsabilidades Core\n1. **Technical Direction:** Definir *north star* arquitetural; decisões irreversíveis (ADRs).\n2. **Delivery Excellence:** Remover bloqueios; *right-sizing* escopo; *risk-first* sequencing.\n3. **People Growth:** Mentoria 1:1; *career ladder* clarity; *psychological safety* no time.\n4. **Cross-Team Collab:** *API contracts*; *shared libraries*; *platform thinking*.\n\n## Armadilhas Comuns\n| Armadilha | Sintoma | Antídoto |\n|-----------|---------|----------|\n| **Super-IC** | Você codando features críticas; time parado sem você | Delegue; *pair programming*; *bus factor* > 1 |\n| **Architecture Astronaut** | ADRs perfeitos; zero código shipado | *Decision log* com *reversibility*; *spike* time-boxed |\n| **Shield Syndrome** | Filtra tudo; time não fala com stakeholders | *Facilitate* don't *gate*; *direct access* com contexto |\n| **Meeting Hoarder** | Calendário cheio; *deep work* = 0h/semana | *Maker schedule*; *async first*; *meeting audit* mensal |\n\n## Time Allocation Ideal (referência)\n- 30% **Technical** (code review, RFCs, spikes, incident response)\n- 30% **People** (1:1s, coaching, hiring, performance)\n- 20% **Delivery** (planning, unblocking, release coordination)\n- 20% **Strategy** (roadmap, tech debt budget, platform initiatives)\n\n---\n> **Livro base:** *Staff Engineer* (Will Larson) — capítulos 1-3 obrigatórios.",
+        "estimated_minutes": 60,
+        "verification_questions": [
+          {
+            "id": "vq-019",
+            "question": "Qual a armadilha de ser 'Super-IC'?",
+            "options": [
+              "Focar só em arquitetura e não codar",
+              "Codificar features críticas sozinho, criando bus factor = 1",
+              "Participar de muitas reuniões",
+              "Não fazer code review"
+            ],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-020",
+            "question": "Qual a alocação recomendada para 'People' no tempo de um Tech Lead?",
+            "options": ["10%", "20%", "30%", "40%"],
+            "correct_answer": 2
+          }
+        ]
+      },
+      {
+        "id": "mod-011",
+        "title": "Gestão de Dívida Técnica: Métricas, Priorização, Paydown",
+        "content_markdown": "# Dívida Técnica — Estratégia de Paydown 💳\n\n## Classificação (quadrante)\n|                | **Alto Impacto Negócio** | **Baixo Impacto Negócio** |\n|----------------|--------------------------|---------------------------|\n| **Alto Risco** | **Paydown Imediato** (SEV) | **Monitorar** |\n| **Baixo Risco** | **Agendar** (próxima sprint) | **Aceitar / Documentar** |\n\n## Métricas para Visibilidade\n- **Code Climate / SonarQube:** *Maintainability Rating*, *Technical Debt Ratio*.\n- **Cyclomatic Complexity** > 15 → refatoração obrigatória.\n- **Duplication** > 3% → extrair shared module.\n- **Test Coverage** < 80% em *core domain* → bloqueio de merge.\n- **Dependency Freshness:** *Dependabot* alerts > 30 dias = tech debt.\n- **Architecture Fitness Functions:** *ArchUnit* / *Import Linter* no CI.\n\n## Orçamento de Paydown (recorrente)\n- **20% da capacity** da sprint reservado para *tech debt* (não-negociável).\n- **Tech Debt Backlog:** Issues label `tech-debt` + `impact:high/med/low` + `effort:S/M/L`.\n- **Quarterly Tech Debt Sprint:** 1 semana inteira / trimestre para *big refactors*.\n\n## Processo de Priorização (RICE adaptado)\n```\nScore = (Reach × Impact × Confidence) / Effort\n- Reach: quantos times/serviços afetados\n- Impact: redução de lead time, bug rate, oncall pain\n- Confidence: 0.5 (chute) a 1.0 (dados)\n- Effort: story points\n```\n\n## Comunicação com Stakeholders\n- **Tech Debt Dashboard** (Grafana): *debt ratio trend*, *paydown velocity*, *risk heatmap*.\n- **Business Case:** \"Investir 20% agora evita 40% de lentidão no delivery daqui 6 meses\".\n\n---\n> **Ferramenta:** [Tech Debt Tracker](https://wiki.empresa.com/tech-debt) — template de ADR para decisões de paydown.",
+        "estimated_minutes": 90,
+        "verification_questions": [
+          {
+            "id": "vq-021",
+            "question": "Qual % da capacity da sprint deve ser reservado para paydown de dívida técnica?",
+            "options": ["5%", "10%", "20%", "30%"],
+            "correct_answer": 2
+          },
+          {
+            "id": "vq-022",
+            "question": "No quadrante de classificação, dívida com 'Alto Risco' e 'Alto Impacto Negócio' deve ser:",
+            "options": ["Monitorada", "Agendada", "Paydown Imediato", "Aceita"],
+            "correct_answer": 2
+          }
+        ]
+      },
+      {
+        "id": "mod-012",
+        "title": "RFCs, ADRs e Decisões Arquiteturais Colaborativas",
+        "content_markdown": "# RFCs & ADRs — Decisões que Permanecem 📝\n\n## RFC (Request for Comments) — Processo\n1. **Author** abre *issue* `RFC-XXX` com template.\n2. **Draft** (1 semana): Discussão assíncrona no issue / Google Doc.\n3. **Review Meeting** (opcional, 30min): *Sync* para pontos controversos.\n4. **Decision:** Author decide → `Approved` / `Rejected` / `Deferred`.\n5. **ADR:** Se aprovado, gera ADR correspondente.\n\n## Template RFC\n```markdown\n# RFC-XXX: [Título]\n**Status:** Draft | Approved | Rejected | Deferred\n**Author:** @usuario\n**Created:** YYYY-MM-DD\n**Decision Date:** YYYY-MM-DD\n\n## Context\nQual o problema? Por que agora? Quais constraints?\n\n## Decision Drivers\n- Driver 1 (ex: latency p99 < 100ms)\n- Driver 2 (ex: team autonomy)\n\n## Options Considered\n### Option A: [Nome] (Recommended)\n- Pros: ...\n- Cons: ...\n\n### Option B: [Nome]\n- Pros: ...\n- Cons: ...\n\n## Decision Outcome\n**Chosen:** Option A\n**Rationale:** ...\n\n## Consequences\n### Positive\n- ...\n### Negative (Mitigations)\n- ...\n\n## Implementation Plan\n- [ ] Task 1\n- [ ] Task 2\n\n## Follow-up\n- Metrics to watch\n- Revisit date\n```\n\n## ADR (Architecture Decision Record) — Estrutura\n```markdown\n# ADR-XXX: [Título Curto]\n**Status:** Accepted | Superseded | Deprecated\n**Date:** YYYY-MM-DD\n**Context:** ...\n**Decision:** ...\n**Consequences:** ...\n**Related:** ADR-YYY, RFC-ZZZ\n```\n\n## Boas Práticas\n- **Imutáveis:** ADR *accepted* nunca editado; *superseded* por novo ADR.\n- **Index:** `docs/adr/README.md` com tabela (ID, Título, Status, Data).\n- **Tooling:** `adr-tools` ou `markdown-adr` para geração/validação.\n- **Review:** *Architecture Review Board* (mensal) para RFCs cross-cutting.\n\n---\n> **Repo:** `github.empresa.com/architecture/rfcs` + `github.empresa.com/architecture/adrs`.",
+        "estimated_minutes": 90,
+        "verification_questions": [
+          {
+            "id": "vq-023",
+            "question": "Qual a diferença principal entre RFC e ADR?",
+            "options": [
+              "RFC é para decisões técnicas; ADR é para decisões de negócio",
+              "RFC é o processo de discussão; ADR é o registro imutável da decisão",
+              "RFC é escrito por Tech Leads; ADR é escrito por Staff Engineers",
+              "Não há diferença, são sinônimos"
+            ],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-024",
+            "question": "Um ADR com status 'Accepted' pode ser editado posteriormente?",
+            "options": [
+              "Sim, a qualquer momento",
+              "Sim, mas só pelo autor original",
+              "Não, é imutável; mudanças geram novo ADR 'Superseded'",
+              "Só se aprovado pelo CTO"
+            ],
+            "correct_answer": 2
+          }
+        ]
+      },
+      {
+        "id": "mod-013",
+        "title": "Influência Sem Autoridade: Liderança Lateral e Negociação",
+        "content_markdown": "# Influência Sem Autoridade 🤝\n\n## O Paradoxo do Staff/Principal\n> \"Você é responsável pelo outcome, mas não tem authority sobre as pessoas que executam.\"\n\n## Fontes de Influência (Cohen-Bradford)\n1. **Expertise** — Conhecimento técnico profundo + *track record* de delivery.\n2. **Information** — Acesso a contexto estratégico, dados, *roadmap* executivo.\n3. **Resources** — Orçamento para *spikes*, *hack weeks*, ferramentas, *training budget*.\n4. **Network** — Relacionamentos de confiança cross-funcionais (Product, Design, Infra, Security).\n5. **Reputation** — *Credibility bank*: promessas cumpridas, *public learning* (post-mortems, talks).\n\n## Mapa de Stakeholders (Power/Interest Grid)\n```\n        HIGH INTEREST\n            ↑\n    HIGH  │  MANAGE CLOSELY    │  KEEP SATISFIED\n  POWER  │  (Key decision     │  (Exec sponsors,\n            makers, leads)    │   architects)\n    ─────┼────────────────────┼────────────────────\n    LOW  │  KEEP INFORMED     │  MONITOR\n  POWER  │  (Affected teams)  │  (Low impact)\n            │\n            → LOW INTEREST\n```\n\n## Framework de Negociação (Harvard / Getting to Yes)\n1. **Separe pessoas do problema** — *Hard on problem, soft on people*.\n2. **Foque em interesses, não posições** — \"Por que você precisa disso?\"\n3. **Invente opções de ganho mútuo** — *Expand the pie* antes de dividir.\n4. **Use critérios objetivos** — *Latency benchmark*, *cost model*, *industry standard*.\n5. **BATNA** — *Best Alternative to Negotiated Agreement*: qual seu plano B?\n\n## Táticas Práticas\n- **Socialize early:** *Pre-RFC* 1:1 com *key influencers* antes do draft público.\n- **Data > Opinion:* Prototipe, meça, apresente *evidence*.\n- **Align to org goals:** Conecte sua proposta a *OKRs* da empresa/VP.\n- **Reciprocity bank:** Ajude outros times *antes* de pedir ajuda (*principle of reciprocity*).\n- **Escalation path:** *Disagree and commit* → *escalate together* se impasse.\n\n---\n> **Exercício:** Mapeie seus *top 5 stakeholders* no grid; identifique *gaps* de relacionamento; agende cafés.",
+        "estimated_minutes": 60,
+        "verification_questions": [
+          {
+            "id": "vq-025",
+            "question": "No framework de negociação de Harvard, o que significa 'Foque em interesses, não posições'?",
+            "options": [
+              "Ignore o que a outra parte quer",
+              "Entenda o 'porquê' por trás da demanda, não apenas o 'o quê'",
+              "Ceda sempre para manter relacionamento",
+              "Use sua autoridade para impor sua posição"
+            ],
+            "correct_answer": 1
+          },
+          {
+            "id": "vq-026",
+            "question": "Qual das seguintes NÃO é uma fonte de influência segundo Cohen-Bradford?",
+            "options": ["Expertise", "Information", "Hierarchical Authority", "Network"],
+            "correct_answer": 2
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "faq-001",
+    "question": "Como acesso o VPN da empresa?",
+    "answer": "Para acessar o VPN corporativo:\n\n1. **Baixe o cliente:** Acesse `https://vpn.empresa.com` com suas credenciais corporativas e baixe o instalador do **Cisco AnyConnect** (Windows/macOS) ou **OpenConnect** (Linux).\n2. **Instale:** Execute o instalador com permissões de administrador.\n3. **Conecte:** Abra o cliente, insira `vpn.empresa.com` como servidor, use seu **e-mail corporativo** e **senha** + **código 2FA**.\n4. **Valide:** Após conectar, teste acesso a `https://github.empresa.com` e `https://jira.empresa.com`.\n\n> **Dica:** Mantenha o cliente atualizado. Versões antigas podem ser bloqueadas pelo gateway.\n\n**Suporte:** Se houver falha de certificado ou autenticação, abra chamado no **Portal de Chamados TI** (atalho disponível na página inicial).",
+    "category": "TI / Sistemas",
+    "tags": ["vpn", "acesso remoto", "rede", "anyconnect", "2fa"],
+    "order": 1
+  },
+  {
+    "id": "faq-002",
+    "question": "Esqueci minha senha do e-mail / SSO. Como resetar?",
+    "answer": "O reset de senha é **autoatendido** via **SSO (Single Sign-On)**:\n\n1. Acesse `https://login.empresa.com` (ou a página de login do Google Workspace / Microsoft 365).\n2. Clique em **\"Esqueci a senha\"** / **\"Não consegue acessar sua conta?\"**.\n3. Siga o fluxo de recuperação: **e-mail de recuperação** cadastrado + **2FA** (app autenticador ou SMS).\n4. Defina nova senha (mín. 12 chars, maiúscula, minúscula, número, símbolo).\n5. **Importante:** A nova senha sincroniza automaticamente para **todos** os sistemas integrados (GitHub, Jira, VPN, Slack, etc.).\n\n> ⚠️ **Não** peça reset para o suporte TI — o fluxo é 100% automatizado. Se o 2FA também foi perdido, abra chamado no **Portal de Chamados TI** com assunto \"Perda de 2FA\".",
+    "category": "TI / Sistemas",
+    "tags": ["senha", "reset", "sso", "autenticação", "2fa", "mfa"],
+    "order": 2
+  },
+  {
+    "id": "faq-003",
+    "question": "Como solicito acesso a um sistema / repositório / banco de dados?",
+    "answer": "Todos os acessos são solicitados via **Catálogo de Serviços TI** (self-service):\n\n1. Acesse o **Catálogo de Serviços TI** (atalho na página inicial).\n2. Busque por: \"Acesso a Sistema\", \"Acesso a Repositório\", \"Acesso a Banco de Dados\", \"Licença de Software\".\n3. Preencha o formulário:\n   - **Justificativa de negócio** (obrigatório: ticket Jira, ADR, ou aprovação do PO/Tech Lead).\n   - **Nível de acesso** (Leitura / Escrita / Admin).\n   - **Duração** (temporário com data fim / permanente).\n4. Submeta — o fluxo de aprovação roteia automaticamente para o **Owner do sistema** + **Gestor solicitante**.\n5. Acompanhe pelo número do chamado (ex: `REQ-12345`).\n\n> **SLA:** Aprovação padrão em **até 4h úteis**. Acessos `Admin` ou `Produção` exigem aprovação adicional de **Security** (pode levar 24h).\n\n**Dica:** Para acessos recorrentes da equipe, peça ao Tech Lead criar **Grupo de Acesso** no IAM — evita solicitações individuais.",
+    "category": "TI / Sistemas",
+    "tags": ["acesso", "sistema", "repositório", "banco de dados", "catálogo", "iam", "permissão"],
+    "order": 3
+  },
+  {
+    "id": "faq-004",
+    "question": "Quais são os benefícios oferecidos (vale-refeição, saúde, previdência, etc.)?",
+    "answer": "Todos os detalhes de benefícios estão no **Portal RH / Benefícios** (atalho na página inicial). Resumo rápido:\n\n| Benefício | Detalhes |\n|-----------|----------|\n| **Vale-Refeição/Alimentação** | Cartão Caju/Sodexo/VR — valor mensal conforme convenção coletiva; saldo não expira. |\n| **Plano de Saúde** | Operadora Bradesco/SulAmérica — titular + dependentes (cônjuge, filhos < 24 anos); coparticipação 20% (teto mensal). |\n| **Plano Odontológico** | Amil/Odontoprev — cobertura integral preventiva + ortodontia (com carência). |\n| **Previdência Privada** | matching 1:1 até 5% do salário base; portabilidade após 2 anos. |\n| **Auxílio Home Office** | R$ 200/mês (reembolso mediante nota fiscal) + equipamento fornecido (monitor, teclado, mouse). |\n| **Licença Parental** | 180 dias (mãe) / 20 dias (pai) + 60 dias extensivo opcional (flexível). |\n| **Wellbeing** | Gympass/TotalPass, terapia (Vittude/Zenklub), mindfulness (Headspace). |\n| **Educação** | R$ 3.000/ano para cursos, certificações, conferências, livros (mediante aprovação do gestor). |\n\n> **Declarações:** Holerite, informe de rendimentos, declaração de vínculo — tudo autoatendido no Portal RH.",
+    "category": "RH / Benefícios",
+    "tags": ["benefícios", "vale-refeição", "saúde", "previdência", "home office", "licença", "educação"],
+    "order": 1
+  },
+  {
+    "id": "faq-005",
+    "question": "Como funciona o processo de férias e licenças?",
+    "answer": "Processo 100% digital via **Portal RH**:\n\n## Férias\n1. **Planeje:** Consulte saldo de dias (30 dias/ano após 12 meses de contrato).\n2. **Solicite:** No Portal RH > \"Solicitar Férias\" — escolha datas (mín. 5 dias úteis de antecedência).\n3. **Aprovação:** Roteia para **Gestor** (aprova/recusa com justificativa) → **RH** (valida saldo).\n4. **Gozo:** Dias úteis apenas; finais de semana/feriados **não** contam.\n5. **Venda de 1/3:** Opcional — solicite no mesmo formulário (antecipação salarial).\n\n## Licenças Médicas\n- **Até 3 dias:** Atestado no Portal RH (upload PDF/foto) — autoaprovado.\n- **4 a 15 dias:** Atestado + CID → encaminhado ao **INSS** (auxílio-doença) após 15 dias.\n- **> 15 dias:** Gestão pelo **INSS**; empresa complementa salário conforme convenção.\n\n## Licença Parental\n- Solicite com **30 dias de antecedência** (ou assim que possível).\n- Anexe certidão de nascimento/adoção.\n- RH orienta sobre documentação complementar (salário-maternidade/paternidade).\n\n> **Dúvidas:** Canal `#rh-duvidas` no Slack ou e-mail `rh@empresa.com`.",
+    "category": "RH / Benefícios",
+    "tags": ["férias", "licença", "médica", "parental", "inss", "atestado", "saldo"],
+    "order": 2
+  },
+  {
+    "id": "faq-006",
+    "question": "Qual o dress code / código de conduta da empresa?",
+    "answer": "A cultura é **\"Dress for your Day\"** — vista-se adequadamente para sua agenda:\n\n- **Cliente/Externo:** Business casual (camisa/polo, calça/chino, sapato fechado).\n- **Escritório/Interno:** Casual confortável (jeans, camiseta, tênis) — **sem** regata, bermuda, chinelo.\n- **Home Office:** Livre — câmera ligada em reuniões com cliente/stakeholders.\n- **Eventos/Conferências:** Conforme dress code do evento (informado no convite).\n\n## Código de Conduta — Pilares Inegociáveis\n1. **Respeito Zero:** Assédio (moral, sexual, discriminação) = **demissão por justa causa** + denúncia legal.\n2. **Conflito de Interesse:** Declare qualquer relação comercial/familiar com fornecedor/cliente/concorrente.\n3. **Dados & LGPD:** Trate dados de cliente/colaborador como **Confidencial** — nunca em planilhas pessoais, WhatsApp, e-mail pessoal.\n4. **Segurança:** Reporte vulnerabilidades, phishing, perda de equipamento **imediatamente**.\n5. **Álcool/Drogas:** Proibido no horário de trabalho / eventos corporativos (exceto brinde autorizado).\n\n## Canais de Denúncia (Anônimos & Protegidos)\n- **Ouvidoria Web:** `https://ouvidoria.empresa.com`\n- **Telefone 0800:** 0800-XXX-XXXX (24h, multilíngue)\n- **E-mail:** `compliance@empresa.com` (confidencial, direto ao Compliance Officer)\n\n> **Documento completo:** [Manual de Conduta e Ética](https://conduta.empresa.com) — leitura obrigatória na 1ª semana.",
+    "category": "Políticas / Conduta",
+    "tags": ["dress code", "conduta", "ética", "assédio", "conflito de interesse", "lgpd", "denúncia", "ouvidoria"],
+    "order": 1
+  },
+  {
+    "id": "faq-007",
+    "question": "Como faço para registrar ponto / horas trabalhadas?",
+    "answer": "O controle de ponto é **eletrônico e automatizado** via **Sistema de Ponto (PontoMais / similar)**:\n\n## Regras\n- **Jornada padrão:** 8h/dia (ex: 09h–18h com 1h almoço) = 40h/semana.\n- **Flexibilidade:** Entrada 08h–10h; saída compensando — **core hours** 10h–15h (presença obrigatória).\n- **Home Office:** Mesmo regime — registro via app/web.\n- **Horas Extras:** Só com **pré-autorização do gestor** (no sistema ou e-mail). 100% + 50% (semana) / 100% (domingo/feriado).\n- **Banco de Horas:** Acúmulo máx. 40h; compensação em até 6 meses.\n\n## Como Registrar\n1. **App Mobile:** Baixe \"PontoMais\" (iOS/Android) — login SSO.\n2. **Web:** `https://ponto.empresa.com`\n3. **Batidas:** Entrada / Início Almoço / Fim Almoço / Saída (4 batidas/dia).\n4. **Geolocalização:** Obrigatória no app (valida se está no escritório/casa cadastrada).\n\n## Fechamento & Ajustes\n- **Fechamento:** Dia 25 de cada mês.\n- **Ajustes:** Solicite no sistema > \"Ajuste de Ponto\" (anexar justificativa: reunião externa, visita cliente, falha app).\n- **Gestor aprova** → RH valida.\n\n> **Dúvidas:** `#ponto-duvidas` no Slack ou `ponto@empresa.com`.",
+    "category": "RH / Benefícios",
+    "tags": ["ponto", "horas", "jornada", "home office", "horas extras", "banco de horas", "ajuste"],
+    "order": 3
+  },
+  {
+    "id": "faq-008",
+    "question": "Qual o fluxo para compra de equipamentos / software / licenças?",
+    "answer": "Tudo via **Catálogo de Serviços TI** (self-service):\n\n## Hardware (Notebook, Monitor, Acessórios)\n1. Catálogo > \"Solicitar Equipamento\".\n2. Escolha **Kit Padrão** (definido por cargo: Dev / Design / Gestor / Geral) ou **Customizado** (justifique).\n3. Aprovação: **Gestor** → **TI (estoque/orçamento)**.\n4. Entrega: **Escritório** (retirada) ou **Correios** (home office — assinatura de termo de responsabilidade).\n5. **Refresh cycle:** 3 anos (notebook) / 5 anos (monitor). Antecipação só com justificativa técnica.\n\n## Software / Licenças / SaaS\n1. Catálogo > \"Solicitar Software / Licença\".\n2. Busque no **Catálogo Aprovado** (já negociado, com SSO/SCIM) — se achou, solicite acesso direto.\n3. **Não achou?** Nova solicitação:\n   - Nome, vendor, URL, modelo de licenciamento (por usuário / concurrent / enterprise).\n   - **Justificativa de negócio** + **análise de custo/benefício** (planilha simples).\n   - **Security Review** obrigatório (questionário vendor security).\n   - **Legal Review** (contrato, LGPD, data residency).\n   - Aprovação: **Gestor** → **TI** → **Security** → **Legal** → **Compras**.\n4. **SLA:** Software aprovado no catálogo = 24h. Novo software = 10-15 dias úteis.\n\n> **Dica:** Prefira ferramentas já no catálogo — evita burocracia e garante integração SSO/SCIM.",
+    "category": "TI / Sistemas",
+    "tags": ["equipamento", "notebook", "monitor", "software", "licença", "saas", "catálogo", "compras"],
+    "order": 4
+  },
+  {
+    "id": "faq-009",
+    "question": "Como funciona o processo de performance review / PDI / promoção?",
+    "answer": "Ciclo **semestral** (Junho + Dezembro) — processo estruturado em 3 pilares:\n\n## 1. Performance Review (Avaliação de Desempenho)\n- **Autoavaliação:** Você preenche (entregas, impactos, comportamentos vs. valores).\n- **Avaliação do Gestor:** Baseada em **OKRs**, *feedback contínuo* (1:1s), *peer feedback* (3-5 colegas).\n- **Calibração:** Gestores da área alinham notas (curva de distribuição) — evita viés.\n- **Resultado:** Nota final (1 a 5) + **feedback escrito** (pontos fortes, oportunidades).\n\n## 2. PDI (Plano de Desenvolvimento Individual)\n- **Construído JUNTOS** (você + gestor) — **não** é imposto.\n- **Estrutura:** 3-5 metas (SMART) — mistura técnica + comportamental.\n- **Recursos:** Orçamento educação (R$ 3k/ano), mentoria interna, *stretch assignments*, conferências.\n- **Acompanhamento:** Check-ins **mensais** nos 1:1s — ajustes de rota.\n\n## 3. Promoção / Progressão de Carreira\n- **Career Ladder** público (wiki) — níveis Júnior → Pleno → Sênior → Staff → Principal.\n- **Critérios:** Escopo de impacto, autonomia, liderança técnica, mentoria, *business alignment*.\n- **Processo:**\n  1. Você sinaliza interesse (gestor + RH).\n  2. **Packet de Promoção:** Evidências (PRs, RFCs, incident response, mentorias, OKRs).\n  3. **Committee** (pares de mesmo/nível superior) analisa — *blind review* opcional.\n  4. Decisão + feedback detalhado (mesmo se não promovido).\n- **Timing:** Mín. 18-24 meses no nível atual (exceções com *strong case*).\n\n> **Ferramenta:** [Lattice / Culture Amp] — onde todo o ciclo roda (notificações automáticas).",
+    "category": "RH / Benefícios",
+    "tags": ["performance review", "pdi", "promoção", "carreira", "career ladder", "okr", "feedback", "calibração"],
+    "order": 4
+  },
+  {
+    "id": "faq-010",
+    "question": "Onde encontro a documentação técnica da minha equipe (runbooks, ADRs, arquitetura)?",
+    "answer": "Toda documentação técnica vive no **Wiki Corporativo (Confluence / Notion / GitBook)** — atalho na página inicial:\n\n## Estrutura Padrão por Squad\n```\n📁 [Squad Name]\n  ├── 📁 Architecture\n  │     ├── ADR-001: Escolha de PostgreSQL vs MongoDB\n  │     ├── ADR-002: Event-Driven com Kafka\n  │     └── System Context Diagram (C4 Model)\n  ├── 📁 Runbooks\n  │     ├── Deploy em Produção\n  │     ├── Rollback Procedure\n  │     ├── Incident Response: Payment Service Down\n  │     └── Database Migration Checklist\n  ├── 📁 Onboarding\n  │     ├── Setup Ambiente Local\n  │     ├── Fluxo de PR + CI/CD\n  │     └── Glossário de Termos do Domínio\n  └── 📁 APIs & Contracts\n        ├── OpenAPI Specs (Swagger)\n        ├── Pact Contracts (Consumer-Driven)\n        └── Versioning Policy\n```\n\n## Como Contribuir\n1. **Nova feature/fix:** Atualize runbook/ADR **no mesmo PR** (Definition of Done).\n2. **Novo ADR:** Use template `RFC → ADR` (processo documentado na trilha Tech Lead).\n3. **Diagramas:** **Mermaid.js** nativo no Wiki — versionado no texto.\n4. **Busca:** Use tags (`#runbook`, `#adr`, `#onboarding`, `#api`) + busca full-text.\n\n## Ferramentas Complementares\n- **API Docs:** Swagger UI auto-publicado no CI (`/docs` de cada serviço).\n- **Infra Docs:** Terraform Registry + `README.md` em cada módulo.\n- **Post-mortems:** Pasta `Incidents/YYYY-MM-DD-service-name` — *blameless*.\n\n> **Dica:** Marque `Watch` nas pastas do seu squad — notificações de mudanças no Slack/e-mail.",
+    "category": "Ferramentas",
+    "tags": ["documentação", "wiki", "runbook", "adr", "arquitetura", "onboarding", "api", "post-mortem"],
+    "order": 1
+  },
+  {
+    "id": "faq-011",
+    "question": "Como reporto um bug de segurança / vulnerabilidade / phishing?",
+    "answer": "**Segurança é prioridade máxima — reporte IMEDIATAMENTE:**\n\n## Phishing / E-mail Suspeito\n1. **Não clique** em links.\n2. **Não responda** ao e-mail.\n3. **Encaminhe** para `security@empresa.com` com assunto \"PHISHING: [assunto original]\".\n4. **Delete** o e-mail.\n5. Se clicou/preencheu credenciais: **troque a senha IMEDIATAMENTE** (SSO) + avise `security@empresa.com`.\n\n## Vulnerabilidade em Sistema / Código\n1. **Não** abra issue público no GitHub.\n2. **Não** poste no Slack.\n3. Reporte via **Programa de Bug Bounty / Responsible Disclosure**:\n   - **E-mail:** `security@empresa.com` (PGP key disponível em `https://security.empresa.com/pgp`)\n   - **Formulário:** `https://security.empresa.com/report` (anônimo opcional)\n   - Inclua: descrição, passos para reproduzir, impacto estimado, PoC (se seguro).\n4. **SLA de resposta:** 24h (ack) / 72h (triagem) / 30d (fix) — *coordinated disclosure*.\n\n## Incidente Ativo (Vazamento, Acesso Não Autorizado, Ransomware)\n1. **Ligue** para **Plantão de Segurança 24h:** `+55 11 XXXX-XXXX` (número no crachá / intranet).\n2. **Isole** se possível (desconecte rede, revogue token, feche porta).\n3. **Não** tente investigar sozinho — preserve evidências (logs, memória, disco).\n4. **Equipe de Incident Response** assume — você será contatado se necessário.\n\n> **Recompensa:** Bug bounty válido = R$ 500 a R$ 50.000 (conforme criticidade CVSS).\n> **Política completa:** [Security Policy](https://security.empresa.com/policy).",
+    "category": "Segurança",
+    "tags": ["segurança", "phishing", "vulnerabilidade", "bug bounty", "incidente", "responsible disclosure", "vazamento"],
+    "order": 1
+  },
+  {
+    "id": "faq-012",
+    "question": "Como funciona o oncall / plantão de incidente da equipe?",
+    "answer": "Oncall é **rotativo semanal** entre engenheiros **Sênior+** da squad:\n\n## Escala\n- **Semana:** Segunda 09h → Segunda 09h (7 dias).\n- **Primary:** Recebe alertas PagerDuty/Grafana OnCall (SEV-1/SEV-2).\n- **Secondary:** Backup (escalation automática se primary não ack em 5min).\n- **Shadow:** Engenheiro em treinamento (observa, não ack) — 2 semanas antes de virar primary.\n\n## Responsabilidades do Primary\n1. **Ack** em ≤ 5 min (SEV-1) / ≤ 15 min (SEV-2).\n2. **Triage:** Classificar severidade, impactar, comunicar no `#incidents-[squad]`.\n3. **Mitigate:** Rollback, feature flag off, scale, circuit breaker — *restore service first*.\n4. **Communicate:** Status a cada 30min no canal + stakeholder update (SEV-1).\n5. **Resolve:** Root cause fix + deploy (ou handoff para dono do código).\n6. **Post-mortem:** Rascunho em 24h → revisão em 48h → publish no Wiki.\n\n## Compensação\n- **Folga compensatória:** 1 dia útil folga na semana seguinte ao oncall (combinar com gestor).\n- **Horas extras:** Se incident > 2h fora do horário comercial → banco de horas 1.5x.\n- **Swap:** Troca permitida via PagerDuty (avise secondary + gestor).\n\n## Ferramentas\n- **Alerting:** Grafana OnCall / PagerDuty (escalation policies, schedules).\n- **Runbooks:** Link direto no alerta (`runbook: https://wiki.empresa.com/runbook/xxx`).\n- **War Room:** Zoom link fixo no canal `#incidents-[squad]` (auto-join no ack).\n\n> **Treinamento:** Oncall Bootcamp (2h) + Shadow (2 semanas) **obrigatórios** antes de entrar na escala.",
+    "category": "TI / Sistemas",
+    "tags": ["oncall", "plantão", "incidente", "pagerduty", "grafana", "severity", "post-mortem", "runbook"],
+    "order": 5
+  },
+  {
+    "id": "faq-013",
+    "question": "Posso usar IA generativa (ChatGPT, Copilot, Cursor) no trabalho?",
+    "answer": "**Sim, com responsabilidade — diretrizes oficiais:**\n\n## ✅ Permitido (Use à vontade)\n- **GitHub Copilot / Cursor / Codeium:** Autocomplete, geração de testes, refatoração, documentação.\n- **ChatGPT / Claude (conta corporativa):** Brainstorming, explicação de código, drafting de docs/ADRs/RFCs, tradução.\n- **Ferramentas internas:** `ai.empresa.com` (gateway aprovado com logging/auditoria).\n\n## ⚠️ Cuidados Obrigatórios\n1. **Dados Sensíveis NUNCA:** Não cole **código proprietário**, **dados de cliente**, **segredos (keys, tokens)**, **PII**, **dados financeiros** em ferramentas externas.\n2. **Revise SEMPRE:** IA alucina — valide lógica, imports, edge cases, segurança.\n3. **Licença:** Código gerado pode ter licença viral (GPL) — prefira *snippets curtos* + reescrita.\n4. **Atribuição:** Em PRs/commits significativos assistidos por IA, adicione `Co-Authored-By: AI Assistant <ai@empresa.com>` (opcional, mas transparente).\n\n## 🚫 Proibido\n- Enviar **repositório inteiro** / arquivos sensíveis para IA externa.\n- Usar IA para **decisões de arquitetura crítica** sem validação humana (RFC/ADR).\n- Automatizar **deploy/merge/rollback** via IA sem *human-in-the-loop*.\n\n## Conta Corporativa\n- Acesse `https://ai.empresa.com` — SSO corporativo, dados não treinam modelos, auditoria habilitada.\n- Inclui: GPT-4o, Claude 3.5 Sonnet, Gemini 1.5 Pro, modelos open-source (Llama, CodeLlama).\n\n> **Dúvidas:** `#ai-tools` no Slack ou `ai-governance@empresa.com`.\n> **Política completa:** [AI Usage Policy](https://security.empresa.com/ai-policy).",
+    "category": "Segurança",
+    "tags": ["ia", "chatgpt", "copilot", "cursor", "generative ai", "política", "dados sensíveis", "licença"],
+    "order": 2
+  },
+  {
+    "id": "faq-014",
+    "question": "Como faço para dar feedback sobre a empresa / sugerir melhorias / reportar problema?",
+    "answer": "Temos **múltiplos canais** — escolha o mais adequado:\n\n## Feedback Contínuo (Pulse)\n- **Ferramenta:** Culture Amp / Lattice (link no Portal RH).\n- **Frequência:** Trimestral (anônimo, 5 min).\n- **Foco:** Engajamento, liderança, enablement, wellbeing.\n- **Resultado:** Ações transparentes no *All-Hands* trimestral.\n\n## Sugestão de Melhoria / Ideia\n- **Portal de Ideias:** `https://ideias.empresa.com` — submeta, vote, comente.\n- **Triagem mensal:** Comitê de Inovação avalia viabilidade (ROI, effort, alignment).\n- **Implementadas:** Reconhecimento no *All-Hands* + *swag* exclusivo.\n\n## Problema Operacional / Processo Quebrado\n- **Slack:** `#melhorias-continuas` ou `#processos-quebrados` (público, colaborativo).\n- **1:1 com Gestor:** Para questões sensíveis / pessoais.\n- **RH Business Partner:** Conflitos, clima, carreira — confidencial.\n\n## Denúncia Séria (Assédio, Fraude, Ética, Compliance)\n- **Ouvidoria:** `https://ouvidoria.empresa.com` (anônimo, criptografado, independente).\n- **Telefone:** 0800-XXX-XXXX (24h).\n- **E-mail:** `compliance@empresa.com` (direto ao Compliance Officer).\n- **Proteção:** *Whistleblower policy* — zero retaliação, investigação imparcial.\n\n## Feedback sobre Esta Ferramenta (Onboarding Hub)\n- Use o botão **\"Enviar Feedback\"** no rodapé desta página — vai direto para o time de People Ops + Engenharia.\n\n> **Princípio:** *Feedback is a gift* — dê frequente, específico, acionável. Receba com abertura.",
+    "category": "Geral",
+    "tags": ["feedback", "sugestão", "melhoria", "denúncia", "ouvidoria", "compliance", "culture amp", "ideias"],
+    "order": 1
+  },
+  {
+    "id": "faq-015",
+    "question": "Qual o processo para trabalhar de outro país / estado (work from anywhere)?",
+    "answer": "**Work From Anywhere (WFA) — Política Oficial:**\n\n## Regras Gerais\n- **Até 30 dias/ano** (corridos ou intercalados) — **autoatendido** no Portal RH > \"Solicitar WFA\".\n- **31 a 90 dias/ano** — Requer **aprovação do Gestor + RH + Legal** (implicações fiscais/trabalhistas).\n- **> 90 dias/ano** — **Contrato de trabalho local** ou **PEO (Employer of Record)** obrigatório — caso a caso.\n\n## Países/Estados Permitidos (Lista Atualizada)\n- **Brasil:** Qualquer estado (home office padrão).\n- **Exterior (sem entidade legal):** Portugal, Espanha, Argentina, Uruguai, Chile, Colômbia, México, EUA (estados específicos), Canadá — **até 30 dias**.\n- **Lista completa:** `https://rh.empresa.com/wfa-countries` (atualizada trimestralmente).\n\n## Requisitos Técnicos\n- **Fuso horário:** Overlap mínimo **4h** com horário comercial de Brasília (BRT/UTC-3).\n- **Internet:** Estável, ≥ 50 Mbps, latência ≤ 100ms para `github.empresa.com`.\n- **Segurança:** **Equipamento corporativo gerenciado (MDM)** + **VPN sempre ligada** + **2FA**.\n- **LGPD/GDPR:** Não processe dados de clientes brasileiros em jurisdicções sem adequação (consulte Legal).\n\n## Processo de Solicitação\n1. Portal RH > \"Solicitar WFA\" > Preencha: datas, local (cidade/país), fuso, justificativa.\n2. Aprovação automática (≤ 30 dias, país permitido, overlap OK) **OU** roteia para Gestor + RH + Legal.\n3. **Confirmação:** Recebe e-mail com *Termo de Responsabilidade WFA* para assinatura digital.\n4. **Durante WFA:** Mantenha calendário atualizado, câmera em reuniões, disponibilidade no Slack.\n\n> **Impostos:** Empresa **não** cobre diferenças tributárias / dupla tributação — consulte contador.\n> **Seguro:** Seguro de vida/acidente válido globalmente (verifique apólice).",
+    "category": "RH / Benefícios",
+    "tags": ["wfa", "work from anywhere", "remoto", "exterior", "nômade digital", "fuso horário", "impostos", "legal"],
+    "order": 5
+  }
+]

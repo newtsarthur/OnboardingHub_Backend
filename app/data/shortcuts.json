@@ -1,0 +1,122 @@
+[
+  {
+    "id": "shortcut-001",
+    "name": "Portal de Chamados TI",
+    "description": "Abra chamados para suporte técnico, acesso a sistemas, solicitação de hardware, software e permissões.",
+    "url": "https://chamados.empresa.com",
+    "category": "TI / Suporte",
+    "icon_name": "headphones"
+  },
+  {
+    "id": "shortcut-002",
+    "name": "Catálogo de Serviços TI",
+    "description": "Catálogo self-service para solicitar acessos, contas, licenças, equipamentos e serviços de infraestrutura.",
+    "url": "https://catalogo.empresa.com",
+    "category": "TI / Suporte",
+    "icon_name": "box"
+  },
+  {
+    "id": "shortcut-003",
+    "name": "Portal RH / Benefícios",
+    "description": "Acesse holerites, informe de férias, benefícios (vale-refeição, saúde, previdência), declarações e documentos.",
+    "url": "https://rh.empresa.com",
+    "category": "RH",
+    "icon_name": "user-check"
+  },
+  {
+    "id": "shortcut-004",
+    "name": "Manual de Conduta e Ética",
+    "description": "Código de conduta, política antiassédio, compliance, LGPD, conflitos de interesse e canais de denúncia (ouvidoria).",
+    "url": "https://conduta.empresa.com",
+    "category": "Conduta / Compliance",
+    "icon_name": "shield-check"
+  },
+  {
+    "id": "shortcut-005",
+    "name": "Política de Segurança da Informação",
+    "description": "Diretrizes de classificação de dados, uso aceitável, trabalho remoto, gestão de senhas, criptografia e resposta a incidentes.",
+    "url": "https://seguranca.empresa.com/politicas",
+    "category": "Conduta / Compliance",
+    "icon_name": "lock"
+  },
+  {
+    "id": "shortcut-006",
+    "name": "GitHub / GitLab Corporativo",
+    "description": "Repositórios de código, issues, pull requests, CI/CD pipelines, packages e documentação técnica.",
+    "url": "https://github.empresa.com",
+    "category": "Ferramentas",
+    "icon_name": "git-branch"
+  },
+  {
+    "id": "shortcut-007",
+    "name": "Jira / Linear / GitHub Projects",
+    "description": "Gestão de tarefas, sprints, backlog, roadmap, épicos e relatórios de velocity da equipe.",
+    "url": "https://jira.empresa.com",
+    "category": "Ferramentas",
+    "icon_name": "kanban"
+  },
+  {
+    "id": "shortcut-008",
+    "name": "Confluence / Notion / Wiki",
+    "description": "Documentação técnica, runbooks, decisões de arquitetura (ADRs), onboarding guias, glossário e processos.",
+    "url": "https://wiki.empresa.com",
+    "category": "Ferramentas",
+    "icon_name": "book-open"
+  },
+  {
+    "id": "shortcut-009",
+    "name": "Slack / Teams Corporativo",
+    "description": "Comunicação instantânea, canais por time/projeto, chamadas, integrações com CI/CD, alertas e bots.",
+    "url": "https://slack.empresa.com",
+    "category": "Comunicação",
+    "icon_name": "message-square"
+  },
+  {
+    "id": "shortcut-010",
+    "name": "Calendário Corporativo / Agendamento",
+    "description": "Agenda compartilhada, reserva de salas, agendamento de 1:1s, eventos da empresa e feriados.",
+    "url": "https://calendar.empresa.com",
+    "category": "Comunicação",
+    "icon_name": "calendar"
+  },
+  {
+    "id": "shortcut-011",
+    "name": "Grafana / Datadog / Observabilidade",
+    "description": "Dashboards de métricas, logs, traces, alertas de produção, SLOs/SLIs e health checks dos serviços.",
+    "url": "https://grafana.empresa.com",
+    "category": "Ferramentas",
+    "icon_name": "activity"
+  },
+  {
+    "id": "shortcut-012",
+    "name": "Vault / 1Password / Gerenciador de Segredos",
+    "description": "Acesso seguro a senhas, tokens, certificados, chaves SSH, API keys e segredos de infraestrutura.",
+    "url": "https://vault.empresa.com",
+    "category": "TI / Suporte",
+    "icon_name": "key"
+  },
+  {
+    "id": "shortcut-013",
+    "name": "Portal de Aprendizado (LMS)",
+    "description": "Trilhas de capacitação obrigatórias e opcionais, certificações, compliance training, tech talks gravados.",
+    "url": "https://learning.empresa.com",
+    "category": "Ferramentas",
+    "icon_name": "graduation-cap"
+  },
+  {
+    "id": "shortcut-014",
+    "name": "Diretório de Colaboradores",
+    "description": "Busca de pessoas por nome, time, cargo, skills, localização, foto, contatos e organograma.",
+    "url": "https://pessoas.empresa.com",
+    "category": "RH",
+    "icon_name": "users"
+  },
+  {
+    "id": "shortcut-015",
+    "name": "Status Page / Incidentes",
+    "description": "Status em tempo real de sistemas críticos, manutenções programadas, histórico de incidentes e post-mortems.",
+    "url": "https://status.empresa.com",
+    "category": "TI / Suporte",
+    "icon_name": "alert-triangle"
+  }
+]

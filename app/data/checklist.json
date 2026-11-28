@@ -1,0 +1,122 @@
+[
+  {
+    "id": "task-001",
+    "title": "Configurar e-mail corporativo",
+    "description": "Acessar o portal de e-mail (Outlook/Gmail) e configurar assinatura padrão, resposta automática de férias e encaminhamentos necessários.",
+    "phase": "Dia 1",
+    "estimated_minutes": 30,
+    "required": true
+  },
+  {
+    "id": "task-002",
+    "title": "Configurar autenticação de dois fatores (2FA)",
+    "description": "Ativar 2FA no Google Workspace / Microsoft 365 e no gerenciador de senhas corporativo (1Password/Bitwarden).",
+    "phase": "Dia 1",
+    "estimated_minutes": 15,
+    "required": true
+  },
+  {
+    "id": "task-003",
+    "title": "Acessar intranet e portal do colaborador",
+    "description": "Fazer primeiro login na intranet, confirmar dados cadastrais (endereço, telefone, contatos de emergência) e ler comunicados de boas-vindas.",
+    "phase": "Dia 1",
+    "estimated_minutes": 20,
+    "required": true
+  },
+  {
+    "id": "task-004",
+    "title": "Instalar VPN e testar acesso remoto",
+    "description": "Baixar cliente VPN (Cisco AnyConnect / FortiClient), configurar com credenciais corporativas e validar acesso a repositórios e sistemas internos.",
+    "phase": "Dia 1",
+    "estimated_minutes": 25,
+    "required": true
+  },
+  {
+    "id": "task-005",
+    "title": "Configurar estação de trabalho",
+    "description": "Instalar IDEs (VS Code, IntelliJ), Docker, Git, Node.js, Python, ferramentas de linha de comando padrão da empresa.",
+    "phase": "Dia 1",
+    "estimated_minutes": 60,
+    "required": true
+  },
+  {
+    "id": "task-006",
+    "title": "Clonar repositórios base e rodar ambiente local",
+    "description": "Clonar repositórios principais (backend, frontend, infra), seguir README para subir ambiente de desenvolvimento (docker-compose / make dev).",
+    "phase": "Semana 1",
+    "estimated_minutes": 90,
+    "required": true
+  },
+  {
+    "id": "task-007",
+    "title": "Realizar primeiro commit e Pull Request",
+    "description": "Fazer uma alteração pequena (ex: ajustar documentação), abrir PR, passar pelo CI/CD e entender fluxo de code review da equipe.",
+    "phase": "Semana 1",
+    "estimated_minutes": 45,
+    "required": true
+  },
+  {
+    "id": "task-008",
+    "title": "Participar de daily standup da equipe",
+    "description": "Assistir/participar da daily para entender rituais, ferramentas de quadro (Jira/Linear/GitHub Projects) e nomenclatura de sprints.",
+    "phase": "Semana 1",
+    "estimated_minutes": 30,
+    "required": true
+  },
+  {
+    "id": "task-009",
+    "title": "Completar treinamento de segurança da informação",
+    "description": "Assistir módulos obrigatórios de LGPD, phishing, classificação de dados, uso de dispositivos móveis e assinar termo de ciência.",
+    "phase": "Semana 1",
+    "estimated_minutes": 60,
+    "required": true
+  },
+  {
+    "id": "task-010",
+    "title": "Agendar 1:1 com gestor direto",
+    "description": "Alinhar expectativas dos primeiros 90 dias, definir OKRs iniciais, entender estrutura de feedbacks e plano de desenvolvimento individual (PDI).",
+    "phase": "Semana 1",
+    "estimated_minutes": 45,
+    "required": true
+  },
+  {
+    "id": "task-011",
+    "title": "Conhecer times adjacentes (Product, Design, QA, DevOps)",
+    "description": "Participar de cafés virtuais ou reuniões de apresentação com stakeholders-chave para entender fluxo de valor end-to-end.",
+    "phase": "Mês 1",
+    "estimated_minutes": 120,
+    "required": false
+  },
+  {
+    "id": "task-012",
+    "title": "Contribuir com primeira feature/bugfix real",
+    "description": "Pegar uma tarefa do backlog, implementar com testes, passar por code review e deploy em staging/produção.",
+    "phase": "Mês 1",
+    "estimated_minutes": 480,
+    "required": true
+  },
+  {
+    "id": "task-013",
+    "title": "Documentar aprendizados no wiki da equipe",
+    "description": "Criar/atualizar páginas no Confluence/Notion/GitBook com decisões de arquitetura, runbooks, troubleshooting comuns.",
+    "phase": "Mês 1",
+    "estimated_minutes": 60,
+    "required": false
+  },
+  {
+    "id": "task-014",
+    "title": "Participar de retrospectiva de sprint",
+    "description": "Contribuir com feedback sobre processo, ferramentas e dinâmica da equipe; sugerir melhorias acionáveis.",
+    "phase": "Mês 1",
+    "estimated_minutes": 60,
+    "required": false
+  },
+  {
+    "id": "task-015",
+    "title": "Finalizar PDI (Plano de Desenvolvimento Individual) do 1º trimestre",
+    "description": "Consolidar metas técnicas e comportamentais com gestor, definir marcos de acompanhamento mensal.",
+    "phase": "Mês 1",
+    "estimated_minutes": 45,
+    "required": true
+  }
+]

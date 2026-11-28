@@ -1,0 +1,1 @@
+"""Onboarding Hub Backend - FastAPI Application."""
