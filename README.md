@@ -292,7 +292,7 @@ A API estará disponível em:
 | `APP_NAME` | `"Onboarding Hub API"` | Nome da aplicação (aparece no `/health` e Swagger) |
 | `APP_VERSION` | `"1.0.0"` | Versão da API (SemVer) |
 | `DEBUG` | `false` | Modo debug (logs extras, stack traces no erro) |
-| `FRONTEND_URL` | `"https://onboarding-hub.vercel.app"` | **URL do Frontend para CORS** — **obrigatório configurar na Vercel** com a URL real do Frontend deployado |
+| `FRONTEND_URL` | `"https://onboarding-hub-backend-one.vercel.app"` | **URL do Frontend para CORS** — **obrigatório configurar na Vercel** com a URL real do Frontend deployado |
 | `ALLOWED_ORIGINS` | `["http://localhost:5173"]` | Origens adicionais permitidas (lista JSON ou CSV). Inclui localhost:5173 (Vite default) e localhost:3000 (Create React App) por conveniência. |
 | `DATA_DIR` | `"app/data"` | Diretório dos arquivos JSON (relativo à raiz do projeto) |
 

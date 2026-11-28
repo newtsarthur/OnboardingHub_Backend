@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # CORS
-    frontend_url: str = "https://onboarding-hub.vercel.app"
+    frontend_url: str = "https://onboarding-hub-frontend.vercel.app"
     allowed_origins: List[str] = ["http://localhost:5173"]
 
     # Data
@@ -32,7 +32,9 @@ class Settings(BaseSettings):
         """Return list of allowed CORS origins including frontend URL."""
         origins = self.allowed_origins.copy()
         if self.frontend_url:
-            origins.append(self.frontend_url)
+            # Strip trailing slashes to avoid CORS issues
+            clean_url = self.frontend_url.rstrip('/')
+            origins.append(clean_url)
         return origins
 
 
