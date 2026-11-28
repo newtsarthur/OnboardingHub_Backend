@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     debug: bool = False
 
     # CORS
-    frontend_url: str = "https://onboarding-hub-frontend.vercel.app"
+    frontend_url: str = "https://onboarding-hub-omega.vercel.app"
     allowed_origins: List[str] = ["http://localhost:5173"]
 
     # Data

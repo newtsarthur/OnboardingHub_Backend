@@ -311,7 +311,7 @@ def cors_origins(self) -> List[str]:
 
 **Resultado**: Em desenvolvimento local, `http://localhost:5173` (Vite) + `http://localhost:3000` (se adicionado em `ALLOWED_ORIGINS`) + `FRONTEND_URL` (produção) são permitidos.
 
-> **Importante**: Configure `FRONTEND_URL` na Vercel **após** fazer deploy do Frontend, com a URL exata (ex: `https://onboarding-hub-frontend.vercel.app`). Domínios `*.vercel.app` são aceitos.
+> **Importante**: Configure `FRONTEND_URL` na Vercel **após** fazer deploy do Frontend, com a URL exata (ex: `https://onboarding-hub-omega.vercel.app`). Domínios `*.vercel.app` são aceitos.
 
 ---
 
@@ -381,7 +381,7 @@ O `FeedbackStore` (`app/services/feedback_store.py`) gerencia a persistência:
 4. A Vercel detecta automaticamente: **Framework = Other**, **Build Command = (vazio)**, **Output Directory = (vazio)** — usa `vercel.json` com `@vercel/python`
 5. **Environment Variables** (Settings → Environment Variables):
    ```
-   FRONTEND_URL = https://onboarding-hub-frontend.vercel.app   # URL EXATA do Frontend deployado
+   FRONTEND_URL = https://onboarding-hub-omega.vercel.app   # URL EXATA do Frontend deployado
    # Opcionais:
    # ALLOWED_ORIGINS = ["http://localhost:5173", "https://staging.exemplo.com"]
    # APP_NAME = "Onboarding Hub API"
